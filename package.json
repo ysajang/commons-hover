@@ -1,0 +1,15 @@
+{
+  "name": "commons-hover",
+  "displayName": "Commons Hover",
+  "description": "Show a thumbnail when hovering a Wikimedia Commons File: link in HTML.",
+  "version": "0.0.1",
+  "publisher": "ysajang",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/ysajang/commons-hover" },
+  "keywords": ["wikimedia", "commons", "hover", "thumbnail", "image preview"],
+  "categories": ["Other"],
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:html"],
+  "extensionKind": ["ui", "workspace"]
+}
