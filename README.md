@@ -17,3 +17,8 @@ The link is converted to `Special:FilePath/<name>?width=330` and shown in the ho
 1. Download `commons-hover-0.0.1.vsix` from [Releases](https://github.com/ysajang/commons-hover/releases)
 2. VS Code or Cursor: Command Palette > `Extensions: Install from VSIX...`
    or terminal: `code --install-extension commons-hover-0.0.1.vsix`
+
+## Install
+1. Download `commons-hover-0.0.1.vsix` from [Releases](https://github.com/ysajang/commons-hover/releases)
+2. VS Code or Cursor: Command Palette > `Extensions: Install from VSIX...`
+   or terminal: `code --install-extension commons-hover-0.0.1.vsix`
