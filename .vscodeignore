@@ -1,0 +1,4 @@
+publish_log.txt
+.gitignore
+.git/**
+*.vsix
