@@ -2,7 +2,11 @@ const vscode = require('vscode');
 
 const URL_RE = /https?:\/\/[^\s"'<>`\[\]]+/g;
 const IMG_EXT = /\.(jpe?g|png|gif|webp|svg|bmp|avif|tiff?)$/i;
-const WIDTH = 330;
+const STEPS = [120, 250, 330, 500, 960, 1280];
+const PREVIEW_EXT = 'kisstkondoros.vscode-gutter-preview';
+function cfg() { return vscode.workspace.getConfiguration('commonsHover'); }
+function displayWidth() { const w = Number(cfg().get('width', 480)); return Math.min(1200, Math.max(100, isFinite(w) ? w : 480)); }
+function thumbWidth(w) { return STEPS.find(s => s >= w) || STEPS[STEPS.length - 1]; }
 const cache = new Map();
 
 function cleanUrl(u) {
@@ -13,7 +17,7 @@ function cleanUrl(u) {
   return u;
 }
 
-function wikiFileThumb(u) {
+function wikiFileThumb(u, w = 480) {
   let url;
   try { url = new URL(u); } catch { return null; }
   if (!/(^|\.)(wikipedia|wikimedia)\.org$/i.test(url.hostname)) return null;
@@ -24,7 +28,7 @@ function wikiFileThumb(u) {
   if (i <= 0) return null;
   const name = title.slice(i + 1);
   if (!IMG_EXT.test(name)) return null;
-  return `https://${url.hostname}/wiki/Special:FilePath/${encodeURIComponent(name)}?width=${WIDTH}`;
+  return `https://${url.hostname}/wiki/Special:FilePath/${encodeURIComponent(name)}?width=${thumbWidth(w)}`;
 }
 
 function isDirectImage(u) {
@@ -75,18 +79,18 @@ async function fetchPageImage(u) {
   return findPageImage(html, res.url || u);
 }
 
-async function resolveImage(u, allowFetch) {
-  const wiki = wikiFileThumb(u);
+async function resolveImage(u, allowFetch, w = 480, skipDirect = false) {
+  const wiki = wikiFileThumb(u, w);
   if (wiki) return wiki;
-  if (isDirectImage(u)) return u;
+  if (isDirectImage(u)) return skipDirect ? null : u;
   if (!allowFetch) return null;
   if (!cache.has(u)) cache.set(u, fetchPageImage(u).catch(() => null));
   return cache.get(u);
 }
 
-function imgMarkdown(src) {
+function imgMarkdown(src, w) {
   const safe = src.replace(/"/g, '%22').replace(/\s/g, '%20');
-  const md = new vscode.MarkdownString(`<img src="${safe}" width="${WIDTH}">`);
+  const md = new vscode.MarkdownString(`<img src="${safe}" width="${w}">`);
   md.supportHtml = true;
   return md;
 }
@@ -101,10 +105,12 @@ function activate(context) {
         const u = cleanUrl(m[0]);
         const s = m.index, e = s + u.length;
         if (pos.character < s || pos.character > e) continue;
-        const allowFetch = vscode.workspace.getConfiguration('commonsHover').get('fetchPageImages', true);
-        const src = await resolveImage(u, allowFetch);
+        const w = displayWidth();
+        const allowFetch = cfg().get('fetchPageImages', true);
+        const skipDirect = !!vscode.extensions.getExtension(PREVIEW_EXT);
+        const src = await resolveImage(u, allowFetch, w, skipDirect);
         if (!src) return undefined;
-        return new vscode.Hover(imgMarkdown(src), new vscode.Range(pos.line, s, pos.line, e));
+        return new vscode.Hover(imgMarkdown(src, w), new vscode.Range(pos.line, s, pos.line, e));
       }
       return undefined;
     }

@@ -7,8 +7,13 @@ Hover a link in an HTML or Markdown file to see an image preview, without leavin
 - Direct image URLs (`.jpg`, `.png`, `.gif`, `.webp`, `.svg` ...)
 - Web pages: the page's preview image (`og:image`) is shown
 
+## Settings
+- `commonsHover.width` (default 480): preview width in pixels. Lower it if the preview covers too much code.
+- `commonsHover.fetchPageImages` (default on): for web page links, the start of the page is downloaded when you hover. Turn off to avoid requests to those sites.
+- VS Code's own `editor.hover.delay` and `editor.hover.above` also control when and where the preview appears.
+
 ## Notes
-- For web page links, the start of the page is downloaded when you hover. Turn this off with the setting `commonsHover.fetchPageImages`.
+- If the Image Preview extension (kisstkondoros.vscode-gutter-preview) is installed, direct image URLs are left to it so the same image is not shown twice.
 - Pages without a preview image, or sites that block requests, show nothing. In that case copy the image address instead (right-click the image > Copy image address).
 
 ## Install
