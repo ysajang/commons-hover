@@ -5,8 +5,9 @@ const IMG_EXT = /\.(jpe?g|png|gif|webp|svg|bmp|avif|tiff?)$/i;
 const STEPS = [120, 250, 330, 500, 960, 1280];
 const PREVIEW_EXT = 'kisstkondoros.vscode-gutter-preview';
 function cfg() { return vscode.workspace.getConfiguration('commonsHover'); }
-function displayWidth() { const w = Number(cfg().get('width', 480)); return Math.min(1200, Math.max(100, isFinite(w) ? w : 480)); }
-function thumbWidth(w) { return STEPS.find(s => s >= w) || STEPS[STEPS.length - 1]; }
+// 0 = original size (VS Code limits the hover size); >0 = fixed width in pixels
+function displayWidth() { const w = Number(cfg().get('width', 0)); return isFinite(w) && w > 0 ? Math.min(2000, Math.max(100, w)) : 0; }
+function thumbWidth(w) { return w > 0 ? (STEPS.find(s => s >= w) || STEPS[STEPS.length - 1]) : 960; }
 const cache = new Map();
 
 function cleanUrl(u) {
@@ -17,7 +18,7 @@ function cleanUrl(u) {
   return u;
 }
 
-function wikiFileThumb(u, w = 480) {
+function wikiFileThumb(u, w = 0) {
   let url;
   try { url = new URL(u); } catch { return null; }
   if (!/(^|\.)(wikipedia|wikimedia)\.org$/i.test(url.hostname)) return null;
@@ -79,7 +80,7 @@ async function fetchPageImage(u) {
   return findPageImage(html, res.url || u);
 }
 
-async function resolveImage(u, allowFetch, w = 480, skipDirect = false) {
+async function resolveImage(u, allowFetch, w = 0, skipDirect = false) {
   const wiki = wikiFileThumb(u, w);
   if (wiki) return wiki;
   if (isDirectImage(u)) return skipDirect ? null : u;
@@ -90,7 +91,7 @@ async function resolveImage(u, allowFetch, w = 480, skipDirect = false) {
 
 function imgMarkdown(src, w) {
   const safe = src.replace(/"/g, '%22').replace(/\s/g, '%20');
-  const md = new vscode.MarkdownString(`<img src="${safe}" width="${w}">`);
+  const md = new vscode.MarkdownString(w > 0 ? `<img src="${safe}" width="${w}">` : `<img src="${safe}">`);
   md.supportHtml = true;
   return md;
 }

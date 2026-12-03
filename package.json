@@ -2,7 +2,7 @@
   "name": "commons-hover",
   "displayName": "Commons Hover",
   "description": "Hover a link to see an image preview: Wikipedia/Commons file pages, direct image URLs, and web pages (og:image).",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "publisher": "ysajang",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/ysajang/commons-hover" },
@@ -18,10 +18,10 @@
       "properties": {
         "commonsHover.width": {
           "type": "number",
-          "default": 480,
-          "minimum": 100,
-          "maximum": 1200,
-          "description": "Width of the preview image in pixels. Make it smaller if the preview covers too much code."
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Preview width in pixels. 0 shows the image at its original size (VS Code fits it to the hover). Set a number to make it smaller if it covers too much code."
         },
         "commonsHover.fetchPageImages": {
           "type": "boolean",
