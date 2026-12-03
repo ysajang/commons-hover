@@ -1,17 +1,29 @@
 {
   "name": "commons-hover",
   "displayName": "Commons Hover",
-  "description": "Show a thumbnail when hovering a Wikimedia Commons File: link in HTML.",
-  "version": "0.0.3",
+  "description": "Hover a link to see an image preview: Wikipedia/Commons file pages, direct image URLs, and web pages (og:image).",
+  "version": "0.0.4",
   "publisher": "ysajang",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/ysajang/commons-hover" },
-  "keywords": ["wikimedia", "commons", "hover", "thumbnail", "image preview"],
+  "keywords": ["wikimedia", "commons", "wikipedia", "hover", "thumbnail", "image preview", "link preview", "og:image"],
   "categories": ["Other"],
-  "engines": { "vscode": "^1.80.0" },
+  "engines": { "vscode": "^1.90.0" },
   "main": "./extension.js",
-  "activationEvents": ["onLanguage:html"],
+  "activationEvents": ["onLanguage:html", "onLanguage:markdown"],
   "extensionKind": ["ui", "workspace"],
+  "contributes": {
+    "configuration": {
+      "title": "Commons Hover",
+      "properties": {
+        "commonsHover.fetchPageImages": {
+          "type": "boolean",
+          "default": true,
+          "description": "For web page links, download the start of the page to find its preview image (og:image). Turn off to avoid requests to those sites."
+        }
+      }
+    }
+  },
   "capabilities": {
     "untrustedWorkspaces": { "supported": true }
   }

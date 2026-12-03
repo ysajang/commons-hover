@@ -1,17 +1,15 @@
 # Commons Hover
 
-Hover a Wikimedia Commons `File:` link in an HTML file to see a thumbnail, without leaving the editor.
+Hover a link in an HTML or Markdown file to see an image preview, without leaving the editor.
 
-## Example
-`https://commons.wikimedia.org/wiki/File:Grand_Prince_Hotel_Akasaka.jpg`
-Hover it and a 330px thumbnail appears.
+## Supported links
+- Wikipedia / Wikimedia Commons file pages in any language (`/wiki/File:...`, `/wiki/파일:...`)
+- Direct image URLs (`.jpg`, `.png`, `.gif`, `.webp`, `.svg` ...)
+- Web pages: the page's preview image (`og:image`) is shown
 
-## How it works
-The link is converted to `Special:FilePath/<name>?width=330` and shown in the hover.
-
-## Limits
-- HTML files only
-- Wikimedia Commons `File:` links only
+## Notes
+- For web page links, the start of the page is downloaded when you hover. Turn this off with the setting `commonsHover.fetchPageImages`.
+- Pages without a preview image, or sites that block requests, show nothing. In that case copy the image address instead (right-click the image > Copy image address).
 
 ## Install
 - VS Code: search "Commons Hover" in the Extensions view
