@@ -1,0 +1,24 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Package
+        run: npx --yes @vscode/vsce package -o ext.vsix
+      - name: Publish to Open VSX
+        run: npx --yes ovsx publish ext.vsix --trusted-publishing --skip-duplicate
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --packagePath ext.vsix --oidc --skip-duplicate
