@@ -2,7 +2,7 @@
   "name": "commons-hover",
   "displayName": "Commons Hover",
   "description": "Show a thumbnail when hovering a Wikimedia Commons File: link in HTML.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "ysajang",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/ysajang/commons-hover" },
