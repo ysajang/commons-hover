@@ -2,10 +2,12 @@
 
 Image previews for links in HTML and Markdown files: a large preview when you hover, and a small thumbnail next to the line number.
 
+![Commons Hover preview](images/preview.png)
+
 ## Supported links
 - Wikipedia / Wikimedia Commons file pages in any language (`/wiki/File:...`, `/wiki/파일:...`)
 - Direct image URLs (`.jpg`, `.png`, `.gif`, `.webp`, `.svg` ...)
-- Local image paths relative to the file (`src="media/photo.jpg"`, `![](./img/a.png)`)
+- Local image paths relative to the file (for example `src="media/photo.jpg"` in HTML, or `img/photo.png` in a Markdown image)
 - Web pages: the page's preview image (`og:image`) is shown on hover
 
 ## Settings

@@ -2,7 +2,7 @@
   "name": "commons-hover",
   "displayName": "Commons Hover",
   "description": "Image previews for links: a large preview on hover and a thumbnail next to the line number. Wikipedia/Commons file pages, image URLs, local image paths, and web pages (og:image).",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "publisher": "ysajang",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/ysajang/commons-hover" },
