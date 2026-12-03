@@ -1,19 +1,21 @@
 # Commons Hover
 
-Hover a link in an HTML or Markdown file to see an image preview, without leaving the editor.
+Image previews for links in HTML and Markdown files: a large preview when you hover, and a small thumbnail next to the line number.
 
 ## Supported links
 - Wikipedia / Wikimedia Commons file pages in any language (`/wiki/File:...`, `/wiki/파일:...`)
 - Direct image URLs (`.jpg`, `.png`, `.gif`, `.webp`, `.svg` ...)
-- Web pages: the page's preview image (`og:image`) is shown
+- Local image paths relative to the file (`src="media/photo.jpg"`, `![](./img/a.png)`)
+- Web pages: the page's preview image (`og:image`) is shown on hover
 
 ## Settings
-- `commonsHover.width` (default 400): preview width in pixels. Lower it if the preview covers too much code. 0 shows the original size.
+- `commonsHover.width` (default 400): hover preview width in pixels. Lower it if the preview covers too much code. 0 shows the original size.
+- `commonsHover.gutterThumbnails` (default on): thumbnail next to the line number. Web page links are not fetched for thumbnails.
 - `commonsHover.fetchPageImages` (default on): for web page links, the start of the page is downloaded when you hover. Turn off to avoid requests to those sites.
 - VS Code's own `editor.hover.delay` and `editor.hover.above` also control when and where the preview appears.
 
 ## Notes
-- Other image preview extensions may show their own preview in the same hover for direct image URLs.
+- Remote thumbnails are downloaded once and kept in the extension's storage folder.
 - Pages without a preview image, or sites that block requests, show nothing. In that case copy the image address instead (right-click the image > Copy image address).
 
 ## Install

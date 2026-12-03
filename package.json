@@ -1,12 +1,12 @@
 {
   "name": "commons-hover",
   "displayName": "Commons Hover",
-  "description": "Hover a link to see an image preview: Wikipedia/Commons file pages, direct image URLs, and web pages (og:image).",
-  "version": "0.0.7",
+  "description": "Image previews for links: a large preview on hover and a thumbnail next to the line number. Wikipedia/Commons file pages, image URLs, local image paths, and web pages (og:image).",
+  "version": "0.0.8",
   "publisher": "ysajang",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/ysajang/commons-hover" },
-  "keywords": ["wikimedia", "commons", "wikipedia", "hover", "thumbnail", "image preview", "link preview", "og:image"],
+  "keywords": ["wikimedia", "commons", "wikipedia", "hover", "thumbnail", "image preview", "gutter", "og:image"],
   "categories": ["Other"],
   "engines": { "vscode": "^1.90.0" },
   "main": "./extension.js",
@@ -21,12 +21,17 @@
           "default": 400,
           "minimum": 0,
           "maximum": 2000,
-          "description": "Preview width in pixels (default 400). Lower it if the preview covers too much code. 0 shows the original size."
+          "description": "Hover preview width in pixels (default 400). Lower it if the preview covers too much code. 0 shows the original size."
+        },
+        "commonsHover.gutterThumbnails": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a small thumbnail next to the line number for lines with image URLs, Wikipedia/Commons file links, or local image paths."
         },
         "commonsHover.fetchPageImages": {
           "type": "boolean",
           "default": true,
-          "description": "For web page links, download the start of the page to find its preview image (og:image). Turn off to avoid requests to those sites."
+          "description": "For web page links, download the start of the page on hover to find its preview image (og:image). Turn off to avoid requests to those sites."
         }
       }
     }
